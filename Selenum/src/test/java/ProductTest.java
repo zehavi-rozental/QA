@@ -78,4 +78,30 @@ public class ProductTest extends BaseTest {
         // 2. בדיקה סופית באמצעות Assert שכיתוב התודה המדויק מופיע על המסך
         Assertions.assertTrue(completePage.isThankYouMessageDisplayed());
     }
+    @Test
+    public void checkProductSortingByPrice() {
+        // 1. התחברות לאתר עם משתמש סטנדרטי
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.login("standard_user", "secret_sauce");
+
+        // 2. יצירת מופע של דף המוצרים ובחירה באופציית המיון מהמחיר הנמוך לגבוה
+        ProductPage productPage = new ProductPage(driver);
+        productPage.selectSortOption("Price (low to high)");
+
+        // 3. איסוף רשימת המחירים האמיתיים מהאתר לאחר שהתבצע המיון
+        java.util.List<Double> pricesFromSite = productPage.getAllPrices();
+
+        // 4. לולאה שרצה על כל המחירים ובודקת שהסדר אכן עולה
+        for (int i = 0; i < pricesFromSite.size() - 1; i++) {
+            double currentPrice = pricesFromSite.get(i);   // המחיר הנוכחי
+            double nextPrice = pricesFromSite.get(i + 1);  // המחיר הבא בתור
+
+            // ה-Assert מוודא שהמחיר הנוכחי קטן או שווה למחיר שאחריו
+            Assertions.assertTrue(currentPrice <= nextPrice,
+                    "המיון נכשל! המחיר " + currentPrice + " מופיע לפני המחיר " + nextPrice);
+        }
+
+        // הדפסה ליומן הריצה כדי שתוכלי לראות שהכל עבר בהצלחה
+        System.out.println("טסט המיון עבר בהצלחה! המחירים מסודרים בסדר עולה: " + pricesFromSite);
+    }
 }

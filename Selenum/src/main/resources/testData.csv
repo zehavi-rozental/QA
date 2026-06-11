@@ -1,0 +1,4 @@
+login name,password,URL
+standard_user,secret_sauce,https://www.saucedemo.com/inventory.html
+locked_out_user,secret_sauce,https://www.saucedemo.com/
+standard_user,wrong_password,https://www.saucedemo.com/
